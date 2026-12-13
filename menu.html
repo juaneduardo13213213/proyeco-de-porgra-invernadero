@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Menú - Sistema Invernadero</title>
+  <link rel="stylesheet" href="1.css">
+  <script>
+    if (sessionStorage.getItem('autorizado') !== 'true') {
+      window.location.href = 'index.html';
+    }
+  </script>
+</head>
+<body>
+
+  <!-- Barra superior -->
+  <div class="navbar">
+    <button onclick="irA('menu.html')">Menú</button>
+    <button onclick="irA('calculadora.html')">invernadero genera</button>
+    <button class="salir" onclick="salir()">cerrar</button>
+  </div>
+
+  <!-- Pantalla de Carga -->
+  <div id="carga">
+    <div class="caja" style="margin: 0 auto;">
+      <p style="margin:0;">Cargando espere un momento...</p>
+      <p style="font-size:14px; font-weight:normal; color:#555;">one moment🧐</p>
+    </div>
+  </div>
+
+  <!-- Contenido del Menú -->
+  <div id="contenido" class="vista">
+    <div class="caja caja-menu">
+      <h3>Menú</h3>
+      <hr>
+      <p>Bienvenido al sistema principal. Selecciona una opción en la barra superior o trabaja en esta sección.</p>
+      <button onclick="irA('calculadora.html')">Ir a Calculadora Invernadero</button>
+      <p>foto de los creadores <b> "los papus pros"</b></p>
+      <img class="papus" src="WhatsApp Image 2026-12-12 at 8.21.45 PM.jpeg" alt="papus pros">
+    </div>
+    
+  </div>
+
+<script>
+  function irA(pagina) {
+    document.getElementById('contenido').style.display = 'none';
+    document.getElementById('carga').style.display = 'block';
+
+    setTimeout(function() {
+      window.location.href = pagina;
+    }, 1050);
+  }
+
+  function salir() {
+    sessionStorage.removeItem('autorizado');
+    window.location.href = 'index.html';
+  }
+</script>
+
+</body>
+</html>
+

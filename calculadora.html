@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculadora invernadero</title>
+  <link rel="stylesheet" href="1.css">
+  <script>
+    if (sessionStorage.getItem('autorizado') !== 'true') 
+    {
+      window.location.href = 'index.html';
+    }
+  </script>
+</head>
+<body>
+
+  <!-- Barra superior -->
+  <div class="navbar">
+    <button onclick="irA('menu.html')">Menú</button>
+    <button onclick="irA('calculadora.html')">invernadero genera</button>
+    <button class="salir" onclick="salir()">cerrar</button>
+  </div>
+
+  <!-- Pantalla de Carga -->
+  <div id="carga">
+    <div class="caja" style="margin: 0 auto;">
+      <p style="margin:0;">Cargando espere un momento...</p>
+      <p style="font-size:14px; font-weight:normal; color:#555;">one moment🧐</p>
+    </div>
+  </div>
+
+  <!-- Contenido Calculadora -->
+  <div id="contenido" class="vista">
+    <div class="caja">
+      <h3>Invernadero genera</h3>
+
+      <label>Producto:</label>
+      <input type="text" id="prod" placeholder="producto">
+
+      <label>Precio por kilo ($ MXN):</label>
+      <input type="number" id="precio" placeholder="0.00" min="0" step="0.01">
+
+      <label>Kilos buenos al mes:</label>
+      <input type="number" placeholder="ganado" id="buenos" min="1">
+
+      <label>Kilos perdidos al mes:</label>
+      <input type="number" placeholder="perdido" id="perdidos" min="0">
+
+      <label>Gastos del mes ($):</label>
+      <input type="number" placeholder="gastos" id="gastos" min="0">
+
+      <!-- Contenedor para poner ambos botones lado a lado -->
+      <div style="display: flex; gap: 10px; margin-top: 15px;">
+        <button onclick="calcular()" style="margin-top: 0;">Calcular</button>
+        <button onclick="limpiarTodo()" style="margin-top: 0; background: #9b2226;">Borrar</button>
+      </div>
+    </div>
+
+    <div class="ticket" id="ticket"></div>
+  </div>
+
+<script>
+  function irA(pagina) {
+    document.getElementById('contenido').style.display = 'none';
+    document.getElementById('carga').style.display = 'block';
+
+    setTimeout(function() {
+      window.location.href = pagina;
+    }, 1000);
+  }
+
+  function salir() {
+    sessionStorage.removeItem('autorizado');
+    window.location.href = 'index.html';
+  }
+
+  function calcular() {
+    let nombre = document.getElementById('prod').value.trim() || "Sin especificar";
+    let p = Number(document.getElementById('precio').value);
+    let b = Number(document.getElementById('buenos').value);
+    let m = Number(document.getElementById('perdidos').value);
+    let g = Number(document.getElementById('gastos').value);
+
+    let gan = (b * p) - g;
+    let per = m * p;
+
+    let t = document.getElementById('ticket');
+    t.style.display = 'block';
+    t.innerHTML = `
+      <h3 style="text-align:center; margin:0;">TICKET INVERNADERO</h3>
+      <hr>
+      <p><b>DATOS INGRESADOS</b></p>
+      <p>Producto: ${nombre}</p>
+      <p>Precio/kg: $${p.toFixed(2)}</p>
+      <p>Kilos buenos: ${b} kg</p>
+      <p>Kilos perdidos: ${m} kg</p>
+      <p>Gastos mes: $${g.toFixed(2)}</p>
+      <hr>
+      <p><b>BALANCE</b></p>
+      <p>Prod. anual: <b>${b * 12} kg</b></p>
+      <p>Ganancia Mes: <span class="v">$${gan.toFixed(2)}</span></p>
+      <p>Pérdida Mes: <span class="r">$${per.toFixed(2)}</span></p>
+      <p>Ganancia Año: <span class="v">$${(gan * 12).toFixed(2)}</span></p>
+      <p>Pérdida Año: <span class="r">$${(per * 12).toFixed(2)}</span></p>
+      <hr>
+      <p style="text-align:center; margin:0;">*** FIN DEL REPORTE ***</p>
+    `;
+  }
+
+  function limpiarTodo() {
+    document.getElementById('prod').value = '';
+    document.getElementById('precio').value = '';
+    document.getElementById('buenos').value = '';
+    document.getElementById('perdidos').value = '';
+    document.getElementById('gastos').value = '';
+
+    let t = document.getElementById('ticket');
+    t.innerHTML = '';
+    t.style.display = 'none';
+  }
+</script>
+
+</body>
+</html>

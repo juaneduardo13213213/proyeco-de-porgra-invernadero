@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>contraseña del invernadero</title>
+  <link rel="stylesheet" href="1.css">
+</head>
+<body>
+
+  <div id="login">
+    <div class="login-box">
+      <h3 style="margin-top:0;">INVERNADERO GENERA</h3>
+      <label>Contraseña:</label>
+      <input type="password" id="pass" placeholder="contraseña" onkeypress="if(event.key === 'Enter') entrar()">
+      <button onclick="entrar()">Entrar</button>
+      <p id="error" class="r" style="display:none; margin-bottom:0;">Contraseña incorrecta</p>
+    </div>
+  </div>
+
+<script>
+  const CLAVE_CORRECTA = "1234";
+
+  function entrar() {
+    let p = document.getElementById('pass').value;
+    if (p === CLAVE_CORRECTA) {
+      sessionStorage.setItem('autorizado', 'true');
+      window.location.href = 'menu.html';
+    } else {
+      document.getElementById('error').style.display = 'block';
+    }
+  }
+</script>
+
+</body>
+</html>
+

@@ -1,0 +1,137 @@
+* {
+  box-sizing: border-box;
+}
+
+body { 
+  font-family: sans-serif; 
+  background: #eef5f0; 
+  margin: 0; 
+}
+
+/* Pantalla de Login */
+#login { 
+  display: flex; 
+  justify-content: center; 
+  padding: 60px 15px; 
+}
+
+.login-box { 
+  background: #fff; 
+  padding: 25px; 
+  border: 1px solid #ccc; 
+  width: 100%; 
+  max-width: 320px; 
+}
+
+/* Barra superior */
+.navbar { 
+  background: #395c3a; 
+  padding: 12px 15px; 
+  display: flex; 
+  flex-wrap: wrap; 
+  gap: 8px; 
+  align-items: center;
+}
+
+.navbar button { 
+  width: auto; 
+  margin: 0; 
+  background: #5c8d5e; 
+  color: #fff; 
+  border: 1px solid #347558; 
+  padding: 8px 12px; 
+  cursor: pointer; 
+}
+
+.navbar .salir { 
+  margin-left: auto; 
+  background: #9b2226; 
+  border-color: #ae2012; 
+}
+
+/* Pantalla de Carga */
+#carga {
+  display: none;
+  text-align: center;
+  padding: 60px 15px;
+  font-size: 18px;
+  font-weight: bold;
+  color: #1b4332;
+}
+
+/* Contenedores principales */
+.vista { 
+  padding: 20px 15px; 
+  display: flex; 
+  flex-wrap: wrap; 
+  justify-content: center; 
+  align-items: flex-start; 
+  gap: 20px; 
+}
+
+/* Estilos de cajas y ticket */
+.caja { 
+  background: #fff; 
+  padding: 20px; 
+  border: 1px solid #ccc; 
+  width: 100%; 
+  max-width: 340px; 
+}
+
+.caja-menu {
+  max-width: 500px;
+}
+
+.ticket { 
+  background: #fff; 
+  padding: 20px; 
+  border: 1px dashed #333; 
+  width: 100%; 
+  max-width: 340px; 
+  font-family: monospace; 
+  display: none; 
+}
+
+label { 
+  display: block; 
+  margin-top: 10px; 
+  font-weight: bold; 
+}
+input, select, button { width: 100%; 
+  padding: 10px; 
+  margin-top: 4px; 
+  font-size: 16px; 
+}
+button { margin-top: 15px; 
+  background: #2d6a4f; 
+  color: #fff; 
+  border: none; 
+  cursor: pointer; 
+}
+.v { color: #2d6a4f; 
+  font-weight: bold; 
+}
+.r { color: #d90429; 
+  font-weight: bold; 
+}
+hr { border: none; 
+  border-top: 1px dashed #999; 
+  margin: 12px 0; 
+}
+
+/* Ajustes extra para celulares pequeños */
+@media (max-width: 480px) {
+  .navbar button {
+    flex: 1 1 auto;
+    text-align: center;
+  }
+  .navbar .salir {
+    margin-left: 0;
+  }
+}
+
+.papus {
+  border-radius: 20px;
+  width: 60%;
+
+}
